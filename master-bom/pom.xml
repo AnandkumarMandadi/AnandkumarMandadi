@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project
+	xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>bcace966-476b-40b4-a2f5-ba83c6d9beb9</groupId>
+    <artifactId>master-pom</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>super-tickets-papi</name>
+    
+       <properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+		<app.runtime>4.4.0-20211227</app.runtime>
+
+		<mule.maven.plugin.version>3.5.2</mule.maven.plugin.version>
+		<maven.resources.version>3.2.0</maven.resources.version>
+		<maven.clean.version>3.0.0</maven.clean.version>
+
+		<http.connector.version>1.6.0</http.connector.version>
+		<sockets.connector.version>1.2.2</sockets.connector.version>
+		<apikit.version>1.5.8</apikit.version>
+		<secure.properties.version>1.2.3</secure.properties.version>
+	</properties>
+    
+    
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.mule.connectors</groupId>
+                <artifactId>mule-http-connector</artifactId>
+                <version>1.6.0</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.connectors</groupId>
+                <artifactId>mule-sockets-connector</artifactId>
+                <version>1.2.2</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.modules</groupId>
+                <artifactId>mule-apikit-module</artifactId>
+                <version>1.5.8</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>com.mulesoft.modules</groupId>
+                <artifactId>mule-secure-configuration-property-module</artifactId>
+                <version>1.2.3</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+	       <groupId>org.mule.connectors</groupId>
+	       <artifactId>mule-file-connector</artifactId>
+	       <version>1.5.2</version>
+	       <classifier>mule-plugin</classifier>
+	    </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <distributionManagement>
+            <repository>
+                <id>exchange-maven</id>
+                <name>Anypoint Exchange Maven Repo</name>
+                <url>https://maven.anypoint.mulesoft.com/api/v1/organizations/bcace966-476b-40b4-a2f5-ba83c6d9beb9/maven</url>
+            </repository>
+        
+    </distributionManagement>
+    <pluginRepositories>
+        <pluginRepository>
+            <id>mulesoft-releases</id>
+            <name>MuleSoft Releases Repository</name>
+            <layout>default</layout>
+            <url>https://repository.mulesoft.org/releases/</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
+</project>

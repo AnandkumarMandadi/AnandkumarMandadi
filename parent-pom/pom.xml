@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project
+	xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>bcace966-476b-40b4-a2f5-ba83c6d9beb9</groupId>
+        <artifactId>master-pom</artifactId>
+        <version>1.0.0</version>
+        <relativePath/>
+    </parent>
+    <groupId>bcace966-476b-40b4-a2f5-ba83c6d9beb9</groupId>
+    <artifactId>parent-pom</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>super-tickets-papi</name>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <app.runtime>4.4.0-20211227</app.runtime>
+        <mule.maven.plugin.version>3.5.2</mule.maven.plugin.version>
+    </properties>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.2.0</version>
+                    <configuration>
+                        <resources>
+                            <resource>
+                                <directory>src/main/resources</directory>
+                                <filtering>false</filtering>
+                            </resource>
+                            <resource>
+                                <directory>src/main/resources</directory>
+                                <filtering>true</filtering>
+                                <includes>
+                                    <include>properties.yaml</include>
+                                </includes>
+                            </resource>
+                        </resources>
+                        <!-- <nonFilteredFileExtensions><nonFilteredFileExtension>.yaml</nonFilteredFileExtension></nonFilteredFileExtensions> -->
+				
+                    
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>3.0.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.mule.tools.maven</groupId>
+                    <artifactId>mule-maven-plugin</artifactId>
+                    <version>${mule.maven.plugin.version}</version>
+                    <extensions>true</extensions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+<repositories>
+  <repository>
+    <id>exchange-maven</id>
+    <url>https://maven.anypoint.mulesoft.com/api/v1/organizations/bcace966-476b-40b4-a2f5-ba83c6d9beb9/maven</url>
+  </repository>
+</repositories>
+</project>
